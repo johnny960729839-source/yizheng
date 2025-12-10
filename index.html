@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>壹正医院管理 · AI 医疗智能分析平台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #f3f6fb;
+      color: #1f2933;
+      line-height: 1.6;
+    }
+    .page {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      min-height: 100vh;
+      box-shadow: 0 0 28px rgba(15, 35, 95, 0.12);
+    }
+    header {
+      padding: 32px 22px 26px;
+      text-align: center;
+      background: radial-gradient(circle at top, #e6f1ff 0, #ffffff 55%);
+      border-bottom: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(59,130,246,0.12), transparent 60%);
+      top: -120px;
+      right: -80px;
+      pointer-events: none;
+    }
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      animation: floatIn 0.7s ease-out;
+    }
+    /* 新增：真正的 logo 图片样式 */
+    .logo-img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+    .brand-text {
+      text-align: left;
+    }
+    .brand-cn {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: #0b3b8c;
+    }
+    .brand-en {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 2px;
+      margin-top: 2px;
+    }
+    .slogan {
+      font-size: 14px;
+      color: #475569;
+      margin-top: 12px;
+      animation: fadeUp 0.6s ease-out 0.2s both;
+    }
+    .tagline {
+      display: inline-flex;
+      margin-top: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(219, 234, 254, 0.9);
+      color: #1d4ed8;
+      font-size: 11px;
+      align-items: center;
+      gap: 5px;
+      animation: fadeUp 0.6s ease-out 0.4s both;
+    }
+    .tag-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+    .section {
+      padding: 22px 22px 26px;
+      border-bottom: 1px solid #e5e9f2;
+    }
+    .section h2 {
+      font-size: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #0f172a;
+    }
+    .section h2::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2563eb, #3b82f6);
+    }
+    .section p {
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eff4ff;
+      color: #1d4ed8;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+    }
+    .cards-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .card {
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: linear-gradient(135deg, #ffffff, #f7f9ff);
+      padding: 12px 12px 10px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.04);
+      animation: fadeUp 0.6s ease-out;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(191,219,254,0.7), transparent 70%);
+      right: -60px;
+      top: -60px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .chip {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(219, 234, 254, 0.9);
+      color: #1d4ed8;
+    }
+    .card p {
+      position: relative;
+      z-index: 1;
+      font-size: 12px;
+      color: #4b5563;
+    }
+    .card ul {
+      position: relative;
+      z-index: 1;
+      margin-left: 16px;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: #4b5563;
+    }
+    .card ul li + li {
+      margin-top: 2px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148,163,184,0.8);
+      color: #64748b;
+      background: rgba(248,250,252,0.85);
+    }
+    .flow {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #4b5563;
+    }
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .step-index {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid #2563eb;
+      color: #1d4ed8;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #eff6ff;
+    }
+    .step-text {
+      flex: 1;
+    }
+    .footer {
+      padding: 14px 18px 18px;
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .footer span {
+      color: #64748b;
+    }
+    .cta-row {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary, .btn-ghost {
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      box-shadow: 0 10px 18px rgba(37,99,235,0.45);
+    }
+    .btn-ghost {
+      background: rgba(248,250,252,0.9);
+      color: #1d4ed8;
+      border: 1px solid rgba(148,163,184,0.6);
+    }
+    .btn-primary span.icon,
+    .btn-ghost span.icon {
+      font-size: 14px;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (min-width: 500px) {
+      header { padding: 34px 40px 26px; }
+      .section { padding: 22px 32px 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo-wrap">
+        <!-- 这里改成真正的 logo.png -->
+        <img src="logo.png" alt="壹正医院管理 LOGO" class="logo-img" />
+        <div class="brand-text">
+          <div class="brand-cn">壹正医院管理</div>
+          <div class="brand-en">INTEMED</div>
+        </div>
+      </div>
+      <div class="slogan">以智能分析推动医院高质量发展</div>
+      <div class="tagline">
+        <span class="tag-dot"></span>
+        <span>面向全院的 AI 医疗数据智能分析平台</span>
+      </div>
+      <div class="cta-row">
+        <a href="#scene" class="btn-primary">
+          <span class="icon">▶</span>
+          <span>查看核心场景 Demo</span>
+        </a>
+        <a href="#capability" class="btn-ghost">
+          <span class="icon">☰</span>
+          <span>了解平台能力</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 下面内容不变 -->
+    <section class="section" id="positioning">
+      <h2>平台定位</h2>
+      <p>
+        壹正医院管理·AI 医疗智能分析平台，作为医院的 <strong>AI 分析底座</strong>，通过对病历、医嘱、费用、药品与耗材等多源数据进行结构化与智能分析，
+        支持医保、医务、药学、财务、质控、护理及临床科室在同一套平台上，构建合规、质控、运营与合理用药等多种应用场景。
+      </p>
+      <div class="pill-row">
+        <div class="pill">支持全院多部门</div>
+        <div class="pill">可按场景渐进落地</div>
+        <div class="pill">不改 HIS，快速接入</div>
+      </div>
+    </section>
+
+    <section class="section" id="scene">
+      <h2>核心场景 Demo</h2>
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-title">
+            <span>医保合规与风险识别</span>
+            <span class="chip">医保处 / DRG 办</span>
+          </div>
+          <p>示例：对一批住院病例进行 AI 审核，自动定位可能被扣费的高风险点，并生成可用于答辩的要点提示。</p>
+          <div class="flow">
+            <div class="flow-step">
+              <div class="step-index">1</div>
+              <div class="step-text">导入：病历首页、费用清单、医嘱记录。</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-index">2</div>
+              <div class="step-text">AI 自动比对诊断、项目、费用与路径的一致性，标记疑似违规点。</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-index">3</div>
+              <div class="step-text">输出：高风险病例清单、对应扣费原因提示以及可参考的答辩要点。</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge">快速筛出高风险病例</div>
+            <div class="badge">减轻人工逐份审核压力</div>
+            <div class="badge">提升与医保沟通效率</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>病案与医疗质控分析</span>
+            <span class="chip">医务科 / 病案室</span>
+          </div>
+          <p>示例：对出院病历进行结构化质控检查，自动识别缺项、路径偏离与三甲相关质控指标。</p>
+          <div class="flow">
+            <div class="flow-step">
+              <div class="step-index">1</div>
+              <div class="step-text">导入病案文书与诊疗过程关键节点。</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-index">2</div>
+              <div class="step-text">AI 自动比对必填字段、诊疗时序与临床路径，识别缺失与偏差。</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-index">3</div>
+              <div class="step-text">输出：病历质控问题列表、路径偏离提示以及可用于培训与改进的案例。</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge">辅助病历质控与整改</div>
+            <div class="badge">支撑三甲评审准备</div>
+            <div class="badge">沉淀典型改进案例</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>合理用药与药耗监测</span>
+            <span class="chip">药学部 / 临床科室</span>
+          </div>
+          <p>示例：针对重点药品（如抗肿瘤药、抗菌药物）进行适应证与监测指标的智能比对，识别风险用药。</p>
+          <div class="flow">
+            <div class="flow-step">
+              <div class="step-index">1</div>
+              <div class="step-text">抓取用药医嘱、诊断、实验室与影像等相关信息。</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-index">2</div>
+              <div class="step-text">AI 参照指南/本院用药规范，评估用药是否匹配适应证与必要指标。</div>
+            </div>
+            <div class="flow-step">
+              <div class="step-index">3</div>
+              <div class="step-text">输出：风险用药提示、疑似不合理用药清单以及药耗结构分析。</div>
+            </div>
+          </div>
+          <div class="badge-row">
+            <div class="badge">支撑合理用药管理</div>
+            <div class="badge">配合药事与耗材管理</div>
+            <div class="badge">为成本控制提供依据</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capability">
+      <h2>平台核心能力</h2>
+      <p><strong>1. 医疗数据结构化引擎</strong>：对病历、医嘱、费用、药品与耗材数据进行自动解析和结构化，形成可复用的数据底座。</p>
+      <p><strong>2. 合规审核能力</strong>：结合医保、DRG/DIP 等规则，对诊断、项目与费用的一致性进行智能比对，辅助识别违规与高风险案例。</p>
+      <p><strong>3. 质控分析能力</strong>：围绕病历完整性、临床路径执行情况及关键质量指标，为医务科与病案室提供自动化质控支持。</p>
+      <p><strong>4. 药学智能分析</strong>：从合理用药、重点药品监管到耗材使用与库存分析，为药学部与临床科室提供可视化决策依据。</p>
+      <p><strong>5. 运营与成本辅助分析</strong>：围绕病种成本结构、药耗占比与科室效率等，为管理层提供更直观的数据视角。</p>
+      <div class="pill-row">
+        <div class="pill">同一数据底座，多场景复用</div>
+        <div class="pill">规则+模型双引擎</div>
+        <div class="pill">支持按医院本地规范定制</div>
+      </div>
+    </section>
+
+    <section class="section" id="deploy">
+      <h2>落地与合作方式</h2>
+      <p><strong>部署方式：</strong>在不改变现有 HIS 的前提下，通过安全接口或批量数据导入方式接入，支持单部门试点，也支持逐步扩展至全院。</p>
+      <p><strong>合作模式：</strong>可从医保合规、病案质控、合理用药等任一场景切入，先做小范围试点与验证，再根据医院需求逐步扩展模块与覆盖范围。</p>
+      <div class="badge-row">
+        <div class="badge">支持县级、二级与三甲医院</div>
+        <div class="badge">可结合医院自身项目规划</div>
+        <div class="badge">2–8 周即可完成首轮试点</div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <span>壹正医院管理 INTEMED</span> · AI 医疗智能分析平台<br/>
+      （以上内容为演示结构，可根据具体医院需求进行共建与定制）
+    </div>
+  </div>
+</body>
+</html>
